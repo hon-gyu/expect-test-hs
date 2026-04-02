@@ -1,0 +1,6 @@
+[submodule "vendor/judge-racket"]
+	path = vendor/judge-racket
+	url = git@github.com:hon-gyu/judge-racket.git
+[submodule "vendor/judge"]
+	path = vendor/judge
+	url = git@github.com:ianthehenry/judge.git
