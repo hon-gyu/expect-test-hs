@@ -1,0 +1,17 @@
+{
+  "name": "expect-test-hs",
+  "image": "haskell:9.6",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "cabal update && pip install cram",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell"
+      ]
+    }
+  }
+}
