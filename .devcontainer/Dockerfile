@@ -7,6 +7,7 @@ ARG CLAUDE_CODE_VERSION=latest
 
 # Install basic development tools and iptables/ipset
 RUN apt-get update && apt-get install -y --no-install-recommends \
+  curl \
   less \
   git \
   procps \
@@ -115,17 +116,22 @@ RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/
 # Install Claude
 RUN curl -fsSL https://claude.ai/install.sh | bash
 
-COPY setup-haskell.sh /usr/local/bin/
-
 # Copy and set up firewall script and let node sudo to all
 COPY init-firewall.sh /usr/local/bin/
 USER root
 RUN chmod +x /usr/local/bin/init-firewall.sh && \
-  chmod +x /usr/local/bin/setup-haskell.sh && \
   echo "node ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/node-firewall && \
   chmod 0440 /etc/sudoers.d/node-firewall
 USER node
-RUN /usr/local/bin/setup-haskell.sh
+
+# Install GHCup, GHC, cabal, and HLS
+ENV BOOTSTRAP_HASKELL_NONINTERACTIVE=1
+ENV BOOTSTRAP_HASKELL_GHC_VERSION=9.6.7
+ENV BOOTSTRAP_HASKELL_CABAL_VERSION=latest
+ENV BOOTSTRAP_HASKELL_INSTALL_HLS=1
+RUN curl --proto '=https' --tlsv1.2 -sSf https://get-ghcup.haskell.org | sh && \
+  echo '[ -f ~/.ghcup/env ] && source ~/.ghcup/env' >> ~/.bashrc && \
+  echo '[ -f ~/.ghcup/env ] && source ~/.ghcup/env' >> ~/.zshrc
 
 # Add ghcup to PATH for all shells
 ENV PATH="/home/node/.ghcup/bin:${PATH}"
