@@ -72,8 +72,8 @@ judge action = do
 
 writeResults :: ExpectTestState -> IO ()
 writeResults st = do
-  resultFile <- lookupEnv "EXPECT_TEST_RESULT_FILE"
-  case resultFile of
+  mResultFile <- lookupEnv "EXPECT_TEST_RESULT_FILE"
+  case mResultFile of
     Nothing -> return ()
     Just fp -> do
       let exps = reverse (jsExpectations st)

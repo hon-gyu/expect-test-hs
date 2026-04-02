@@ -3,7 +3,6 @@ module ExpectTest.Rewriter
   , Splice(..)
   ) where
 
-import Data.Char (isSpace)
 import Data.List (sortBy)
 import Data.Ord (comparing)
 import Data.Text (Text)
