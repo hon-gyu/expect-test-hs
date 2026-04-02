@@ -1,5 +1,7 @@
 # Plan: Port judge to Haskell (MVP — inline snapshots with source rewriting)
 
+judge (janet, original implementaion) and (judge-racket, racket port) can be found in vendor/
+
 ## Scope
 
 Basic inline snapshot testing with source rewriting. No test-macro, no trust mode,
