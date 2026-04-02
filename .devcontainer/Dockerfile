@@ -33,8 +33,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   libncurses-dev \
   libnuma-dev \
   pkg-config \
+  python3-pip \
   ripgrep \
   zlib1g-dev \
+  && pip3 install --break-system-packages cram \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Configure locales

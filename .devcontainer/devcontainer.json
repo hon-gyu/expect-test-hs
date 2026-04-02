@@ -19,8 +19,8 @@
     "CLAUDE_CONFIG_DIR": "/home/node/.claude",
     "POWERLEVEL9K_DISABLE_GITSTATUS": "true"
   },
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
-  "workspaceFolder": "/workspace",
-  "postCreateCommand": "sudo /usr/local/bin/init-firewall.sh && cabal update && cabal build --only-dependencies",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/expect-test-hs,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace/expect-test-hs",
+  "postCreateCommand": "sudo /usr/local/bin/init-firewall.sh && cabal update && if ls *.cabal 2>/dev/null; then cabal build --only-dependencies; fi",
   "waitFor": "postStartCommand"
 }
