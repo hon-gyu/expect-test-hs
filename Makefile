@@ -18,3 +18,12 @@ devc-up:  ## Spin up dev container
 .PHONY: devc-attach
 devc-attach:  ## Attach to running dev container
 	npx @devcontainers/cli exec --workspace-folder . bash -l
+
+.PHONY: devc-down
+devc-down:  ## Kill and remove dev container
+	@id=$$(docker ps -q --filter "label=devcontainer.local_folder=$(CURDIR)"); \
+	if [ -n "$$id" ]; then \
+		docker rm -f $$id; \
+	else \
+		echo "No running dev container found"; \
+	fi
