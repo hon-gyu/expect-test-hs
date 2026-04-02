@@ -1,17 +1,26 @@
 {
-  "name": "expect-test-hs",
-  "image": "haskell:9.6",
-  "features": {
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "3.12"
-    }
+  "name": "Expect Test Haskell Dev",
+  "build": {
+    "dockerfile": "Dockerfile"
   },
-  "postCreateCommand": "cabal update && pip install cram",
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "haskell.haskell"
-      ]
-    }
-  }
+  "runArgs": [
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  "customizations": {},
+  "remoteUser": "node",
+  "mounts": [
+    "source=expect-test-hs-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=${localEnv:CLAUDE_CONFIG_DIR},target=/home/node/.claude,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,readonly",
+    "source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,readonly"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "POWERLEVEL9K_DISABLE_GITSTATUS": "true"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "sudo /usr/local/bin/init-firewall.sh && cabal update && cabal build --only-dependencies",
+  "waitFor": "postStartCommand"
 }
