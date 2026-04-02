@@ -1,6 +1,6 @@
 set -uo pipefail
 DEFAULT_FILE=script.hs
-root=$(dirname $TESTDIR)
+root=$(dirname $(dirname $TESTDIR))
 HERE=$PWD
 
 use() {

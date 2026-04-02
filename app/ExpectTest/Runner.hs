@@ -138,14 +138,14 @@ runOneFile opts file = do
 -- | Process test results: show diffs, write .tested file, handle --accept.
 processResults :: Options -> FilePath -> FilePath -> Text
                -> Value -> IO (Int, Int)
-processResults opts relFile absFile src (Array arr) = do
+processResults opts _relFile absFile src (Array arr) = do
   let exps = V.toList arr
   if null exps then return (0, 0)
   else do
     let (passed, failed, corrections) = categorize src exps
 
     unless (null corrections) $ do
-      TIO.hPutStrLn stderr (dim ("# " <> T.pack relFile))
+      TIO.hPutStrLn stderr (dim ("# " <> T.pack absFile))
       forM_ corrections $ \(_line, _col, _hasExp, _actual, oldLineText, newLineText) -> do
         TIO.hPutStrLn stderr (red oldLineText)
         TIO.hPutStrLn stderr (green newLineText)
