@@ -1,0 +1,57 @@
+cabal-version:      3.0
+name:               expect-test
+version:            0.1.0.0
+synopsis:           Inline snapshot testing with source rewriting
+license:            MIT
+build-type:         Simple
+
+common defaults
+  default-language: Haskell2010
+  ghc-options:      -Wall
+  default-extensions:
+    OverloadedStrings
+    ScopedTypeVariables
+
+library
+  import:           defaults
+  hs-source-dirs:   src
+  exposed-modules:
+    ExpectTest
+    ExpectTest.Types
+    ExpectTest.Test
+    ExpectTest.Rewriter
+    ExpectTest.Fmt
+    ExpectTest.Color
+  build-depends:
+    base >= 4.14 && < 5,
+    aeson >= 2.0,
+    bytestring,
+    containers,
+    directory,
+    filepath,
+    mtl,
+    text >= 2.0,
+    process,
+    temporary
+
+executable expect-test-exe
+  import:           defaults
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  other-modules:
+    ExpectTest.Runner
+  build-depends:
+    base >= 4.14 && < 5,
+    expect-test,
+    aeson >= 2.0,
+    bytestring,
+    containers,
+    directory,
+    filepath,
+    mtl,
+    optparse-applicative,
+    process,
+    text >= 2.0,
+    temporary,
+    unix,
+    vector

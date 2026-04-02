@@ -1,0 +1,32 @@
+set -uo pipefail
+DEFAULT_FILE=script.hs
+root=$(dirname $TESTDIR)
+HERE=$PWD
+
+use() {
+  local file
+  file=${1:-$DEFAULT_FILE}
+  cat > "$file"
+}
+
+sanitize() {
+  sed -E -e 's/\x1b\[31m/<red>/g' \
+  | sed -E -e 's/\x1b\[32m/<grn>/g' \
+  | sed -E -e 's/\x1b\[2m/<dim>/g' \
+  | sed -E -e 's|\x1b\[0m|</>|g' \
+  | sed -E -e "s|$PWD|\$PWD|g"
+}
+
+judge() {
+  # expect-test-exe writes stderr (diffs, summary); stdout is user output
+  # swap stderr/stdout so cram captures both, prefix stderr with !
+  (cabal -v0 exec --project-dir="$root" -- expect-test-exe "$@" 3>&1 1>&2 2>&3 3>&- \
+    | sed -e 's/^/! /') 2>&1 \
+  | sanitize
+}
+
+show_tested() {
+  local file
+  file=${1:-$DEFAULT_FILE}
+  cat "$file.tested"
+}
