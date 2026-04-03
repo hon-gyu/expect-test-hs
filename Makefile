@@ -28,6 +28,30 @@ devc-down:  ## Kill and remove dev container
 		echo "No running dev container found"; \
 	fi
 
+CRAM := cram --shell=/bin/bash
+
+PASSING_TESTS := \
+	tests/cram/basic.t \
+	tests/cram/exit-codes.t \
+	tests/cram/accepting.t \
+	tests/cram/no-color.t
+
+PENDING_TESTS := \
+	tests/cram/pretty-printer.t \
+	tests/cram/exit-codes-v2.t \
+	tests/cram/verbose.t \
+	tests/cram/color-flags.t \
+	tests/cram/interactive.t \
+	tests/cram/cli-filters.t
+
 .PHONY: test
-test:  ## Run all tests (cram tests only for now)
-	cram tests
+test:  ## Run passing (regression) tests
+	$(CRAM) $(PASSING_TESTS)
+
+.PHONY: test-pending
+test-pending:  ## Run pending (phase 2-4) tests to track progress
+	-$(CRAM) $(PENDING_TESTS)
+
+.PHONY: test-all
+test-all:  ## Run all tests (passing + pending)
+	-$(CRAM) $(PASSING_TESTS) $(PENDING_TESTS)
