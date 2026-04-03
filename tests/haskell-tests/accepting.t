@@ -42,5 +42,5 @@ Accept preserves file permissions:
   ! 0 passed 1 failed
   [1]
 
-  $ stat -c %a script.hs
+  $ file_mode script.hs
   755

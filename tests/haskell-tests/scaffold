@@ -30,6 +30,14 @@ judge() {
   | sanitize
 }
 
+file_mode() {
+  if stat -c %a /dev/null >/dev/null 2>&1; then
+    stat -c %a "$1"
+  else
+    stat -f %A "$1"
+  fi
+}
+
 show_tested() {
   local file
   file=${1:-$DEFAULT_FILE}
