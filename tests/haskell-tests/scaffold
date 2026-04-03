@@ -18,9 +18,14 @@ sanitize() {
 }
 
 judge() {
+  # resolve file args to absolute paths before cd-ing to project root
+  local args=()
+  for a in "$@"; do
+    [[ -f "$a" ]] && args+=("$PWD/$a") || args+=("$a")
+  done
   # expect-test-exe writes stderr (diffs, summary); stdout is user output
   # swap stderr/stdout so cram captures both, prefix stderr with !
-  (cabal -v0 exec --project-dir="$root" -- expect-test-exe "$@" 3>&1 1>&2 2>&3 3>&- \
+  (cd "$root" && cabal -v0 exec -- expect-test-exe "${args[@]}" 3>&1 1>&2 2>&3 3>&- \
     | sed -e 's/^/! /') 2>&1 \
   | sanitize
 }
