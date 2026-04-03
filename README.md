@@ -104,6 +104,60 @@ Entry point that runs all tests and writes results for the CLI to process.
 6. It replaces them with `(Is <actual>)` where `<actual>` is the `show` output
 7. Without `--accept`, corrections are written to `.tested` files; with `--accept`, the source is rewritten in-place
 
+## Roadmap
+
+Porting features from the original [judge](https://github.com/ianthehenry/judge) (Janet). Checked items are done.
+
+### Phase 1: MVP (done)
+
+- [x] `test` with `Pending` / `(Is ...)` syntax
+- [x] `deftest` groups
+- [x] `--accept` mode (rewrite source in-place)
+- [x] `.tested` file output
+- [x] Recursive file discovery (skips hidden files/dirs)
+- [x] ANSI color diff output with `NO_COLOR` env var
+- [x] Exit 0 for pass, exit 1 for failures
+- [x] Preserves file permissions on accept
+- [x] Cram test suite (basic, exit-codes, accepting, no-color)
+
+### Phase 2: Better output
+
+- [ ] Pretty printer for long/nested values (multi-line with indentation)
+- [ ] Exit code 2 for compile/runtime errors (vs 1 for test failures)
+- [ ] `--color` / `--no-color` explicit CLI flags
+- [ ] Verbose mode prints deftest names
+
+### Phase 3: Interactive mode
+
+- [ ] `-i` / `--interactive` flag
+- [ ] Per-test prompts: y/n/a/A/d/q/Q
+- [ ] Scope control: accept-file (a), accept-all (A), skip-file (d), quit (q/Q)
+
+### Phase 4: CLI filters
+
+- [ ] `--name PREFIX` — run tests whose name starts with prefix
+- [ ] `--name-exact NAME` — exact name match
+- [ ] `--not FILE` — exclude a file or directory
+- [ ] `--not-name PREFIX` / `--not-name-exact NAME`
+- [ ] `FILE:LINE:COL` targeting for editor integration
+
+### Phase 5: Stdout capture
+
+- [ ] `testStdout` — capture and snapshot stdout from an expression
+
+### Phase 6: Advanced
+
+- [ ] Float precision — smart serialization that round-trips without extra digits
+- [ ] File change detection — refuse to overwrite if source changed during run
+- [ ] Custom `Snapshot` typeclass (alternative to `show`)
+- [ ] `testError` — test that an expression throws, snapshot the error message
+
+### Not applicable
+
+Some judge features rely on Janet-specific semantics and won't be ported:
+cyclic data structures, mutable value formatting, macro expansion testing,
+module cache semantics, bracket/tuple distinction, `deftest-type` lifecycle hooks.
+
 ## Environment
 
 - `NO_COLOR` — set to any value to disable ANSI color output
