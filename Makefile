@@ -55,3 +55,7 @@ test-pending:  ## Run pending (phase 2-4) tests to track progress
 .PHONY: test-all
 test-all:  ## Run all tests (passing + pending)
 	-$(CRAM) $(PASSING_TESTS) $(PENDING_TESTS)
+
+.PHONY: cram-clean
+cram-clean:  ## Clean cram err files
+	rm tests/cram/*.err
