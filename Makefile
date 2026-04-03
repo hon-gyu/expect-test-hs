@@ -27,3 +27,7 @@ devc-down:  ## Kill and remove dev container
 	else \
 		echo "No running dev container found"; \
 	fi
+
+.PHONY: test
+test:  ## Run all tests (cram tests only for now)
+	cram tests
